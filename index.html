@@ -5,23 +5,147 @@
     <script src="workshop-data.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <title>My app</title>
+    <title>Pyrénées Race Training Tracker</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
   </head>
   <body>
     <main>
-      <h1>My app</h1>
-      <p>This is the starting point. The app described in SPEC.md will be built here.</p>
-      <section class="card" aria-labelledby="counter-title">
-        <h2 id="counter-title">Shared counter</h2>
-        <p>Everyone who opens this app sees the same number. Pressing it needs the app's edit link.</p>
-        <p class="count"><span id="count">0</span> presses</p>
-        <button id="press" class="edit-only" type="button">Press</button>
+      <h1>Pyrénées Race Training Tracker</h1>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn" role="tab" data-screen="home" type="button">Home</button>
+        <button class="tab-btn" role="tab" data-screen="plan" type="button">Plan a session</button>
+        <button class="tab-btn" role="tab" data-screen="log" type="button">Log a ride</button>
+        <button class="tab-btn" role="tab" data-screen="progress" type="button">Progress and segments</button>
+      </nav>
+
+      <!-- Home screen -->
+      <section id="screen-home" class="screen" aria-label="Home screen">
+        <h2>Home screen</h2>
+        <div class="card">
+          <h3>This week's planned sessions</h3>
+          <ul id="week-sessions" class="session-list"></ul>
+          <p id="week-sessions-empty" class="muted-note">No sessions planned this week.</p>
+        </div>
+        <div class="card">
+          <h3>Recent activity</h3>
+          <ul id="recent-rides" class="ride-list"></ul>
+          <p id="recent-rides-empty" class="muted-note">No rides logged yet.</p>
+        </div>
         <p class="view-only-note status">View only</p>
-        <p id="who" class="status"></p>
-        <p id="status" class="status" role="status"></p>
+        <p id="home-status" class="status" role="status"></p>
+      </section>
+
+      <!-- Plan a session screen -->
+      <section id="screen-plan" class="screen" aria-label="Plan a session">
+        <h2>Plan a session</h2>
+        <form id="plan-form" class="edit-only" novalidate>
+          <div class="field-row">
+            <label for="plan-date">Date</label>
+            <input type="date" id="plan-date" required>
+          </div>
+          <div class="field-row">
+            <label for="plan-type">Session type</label>
+            <select id="plan-type">
+              <option value="endurance">Endurance</option>
+              <option value="intervals">Intervals</option>
+              <option value="climbing">Climbing</option>
+              <option value="rest">Rest</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="plan-distance">Target distance (km)</label>
+            <input type="number" id="plan-distance" min="0" step="0.1" placeholder="e.g. 80">
+          </div>
+          <div class="field-row">
+            <label for="plan-elevation">Target elevation (m)</label>
+            <input type="number" id="plan-elevation" min="0" step="1" placeholder="e.g. 1200">
+          </div>
+          <div class="field-row">
+            <label for="plan-notes">Notes</label>
+            <textarea id="plan-notes" rows="3" placeholder="Any notes…"></textarea>
+          </div>
+          <button type="submit" id="plan-save-btn">Save session</button>
+        </form>
+        <p class="view-only-note status">View only</p>
+        <p id="plan-status" class="status" role="status"></p>
+
+        <div id="planned-sessions-section">
+          <h3>All planned sessions</h3>
+          <ul id="planned-sessions-list" class="session-list"></ul>
+          <p id="planned-sessions-empty" class="muted-note">No sessions planned yet.</p>
+        </div>
+      </section>
+
+      <!-- Log a ride screen -->
+      <section id="screen-log" class="screen" aria-label="Log a ride">
+        <h2>Log a ride</h2>
+        <form id="log-form" class="edit-only" novalidate>
+          <div class="field-row">
+            <label for="log-date">Date</label>
+            <input type="date" id="log-date" required>
+          </div>
+          <div class="field-row">
+            <label for="log-distance">Distance (km)</label>
+            <input type="number" id="log-distance" min="0" step="0.1" placeholder="e.g. 75" required>
+          </div>
+          <div class="field-row">
+            <label for="log-duration">Total duration (h:mm)</label>
+            <input type="text" id="log-duration" placeholder="e.g. 3:45" required>
+          </div>
+          <div class="field-row">
+            <label for="log-elevation">Total elevation gain (m)</label>
+            <input type="number" id="log-elevation" min="0" step="1" placeholder="e.g. 1500" required>
+          </div>
+          <fieldset id="segments-fieldset">
+            <legend>Segments</legend>
+            <div id="segments-container"></div>
+            <button type="button" id="add-segment-btn" class="secondary-btn">+ Add segment</button>
+          </fieldset>
+          <button type="submit" id="log-save-btn">Save ride</button>
+        </form>
+        <p class="view-only-note status">View only</p>
+        <p id="log-status" class="status" role="status"></p>
+
+        <div id="logged-rides-section">
+          <h3>Logged rides</h3>
+          <ul id="logged-rides-list" class="ride-list"></ul>
+          <p id="logged-rides-empty" class="muted-note">No rides logged yet.</p>
+        </div>
+      </section>
+
+      <!-- Progress and segments screen -->
+      <section id="screen-progress" class="screen" aria-label="Progress and segments">
+        <h2>Progress and segments</h2>
+        <div class="card">
+          <h3>Distance over time (km)</h3>
+          <canvas id="chart-distance" width="600" height="180" aria-label="Distance chart"></canvas>
+          <p id="chart-distance-empty" class="muted-note">No rides yet.</p>
+        </div>
+        <div class="card">
+          <h3>Elevation over time (m)</h3>
+          <canvas id="chart-elevation" width="600" height="180" aria-label="Elevation chart"></canvas>
+          <p id="chart-elevation-empty" class="muted-note">No rides yet.</p>
+        </div>
+        <div class="card">
+          <h3>Duration over time</h3>
+          <canvas id="chart-duration" width="600" height="180" aria-label="Duration chart"></canvas>
+          <p id="chart-duration-empty" class="muted-note">No rides yet.</p>
+        </div>
+        <div class="card">
+          <h3>Segment times</h3>
+          <div class="field-row">
+            <label for="segment-select">Pick a segment</label>
+            <select id="segment-select">
+              <option value="">— choose a segment —</option>
+            </select>
+          </div>
+          <div id="segment-times-container"></div>
+          <p id="segment-times-empty" class="muted-note">No segments recorded yet.</p>
+        </div>
+        <p id="progress-status" class="status" role="status"></p>
       </section>
     </main>
   </body>
