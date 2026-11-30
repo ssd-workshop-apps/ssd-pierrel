@@ -17,11 +17,11 @@ This app is for one cyclist preparing for a road race in the Pyrénées. It help
 
 ## Screens
 - Home screen: shows the current week's planned sessions and a summary of recent activity. From here you go to plan a session or log a ride.
-- Plan a session: you pick a date, choose a session type (endurance, intervals, climbing, rest), set a target distance and elevation, and add notes. The session is saved to the week view.
+- Plan a session: you pick a date, choose a session type (endurance, intervals, climbing, rest), set a target distance and elevation, and add notes. You can also mark the session as recurring, which repeats it every week on the same day until you delete it. The session is saved to the week view.
 - Log a ride: you type in the ride date, distance in kilometres, total duration, total elevation gain in metres, and one or more segments with a name, the distance of that segment, its elevation gain, and your elapsed time. The app draws a simple elevation profile from those numbers with slopes colour-coded green, orange or red.
 - Progress and segments: shows charts of your distance, elevation and duration over time. You can pick a named segment to see all your recorded times on it side by side, so you can follow your improvement.
 
 ## Data it keeps
-- Planned sessions: date, session type, target distance, target elevation, and notes.
+- Planned sessions: date, session type, target distance, target elevation, notes, and whether the session repeats every week.
 - Logged rides: date, distance in kilometres, total duration, total elevation gain in metres, and any segments with their name, distance, elevation gain and elapsed time.
 - Named segments: segment name and all recorded times linked to it across rides.

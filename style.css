@@ -444,6 +444,41 @@ button:focus-visible {
 .slope-dot-orange { background: var(--orange); }
 .slope-dot-red { background: var(--red); }
 
+/* Recurring session badge */
+.session-recurring-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.3rem;
+  background: var(--secondary);
+  color: var(--muted);
+  margin-left: 0.3rem;
+}
+
+/* Checkbox field row */
+.field-row-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.field-row-check input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  min-height: unset;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.field-row-check label {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
 /* Delete button row in lists */
 .list-actions {
   display: flex;

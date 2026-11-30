@@ -85,7 +85,14 @@ function renderHome() {
   const { mon, sun } = getWeekBounds();
   const weekSessions = plannedSessions.filter(function (s) {
     const d = new Date(s.date + "T00:00:00");
-    return d >= mon && d <= sun;
+    if (d >= mon && d <= sun) return true;
+    // Recurring sessions: show if the weekday matches any day in the current week
+    // and the original date is before or within this week
+    if (s.recurring && d < mon) {
+      // Every week has all 7 days, so a recurring session always appears this week
+      return true;
+    }
+    return false;
   });
   weekSessionsList.innerHTML = "";
   if (weekSessions.length === 0) {
@@ -118,6 +125,7 @@ const planType = document.getElementById("plan-type");
 const planDistance = document.getElementById("plan-distance");
 const planElevation = document.getElementById("plan-elevation");
 const planNotes = document.getElementById("plan-notes");
+const planRecurring = document.getElementById("plan-recurring");
 const planStatus = document.getElementById("plan-status");
 const plannedSessionsList = document.getElementById("planned-sessions-list");
 const plannedSessionsEmpty = document.getElementById("planned-sessions-empty");
@@ -149,6 +157,12 @@ function buildSessionItem(session, withDelete) {
 
   info.appendChild(dateEl);
   info.appendChild(badge);
+  if (session.recurring) {
+    const recBadge = document.createElement("span");
+    recBadge.className = "session-recurring-badge";
+    recBadge.textContent = "Recurring";
+    info.appendChild(recBadge);
+  }
   info.appendChild(meta);
   header.appendChild(info);
   li.appendChild(header);
@@ -205,7 +219,8 @@ planForm.addEventListener("submit", async function (e) {
     type: planType.value,
     targetDistance: planDistance.value ? parseFloat(planDistance.value) : null,
     targetElevation: planElevation.value ? parseInt(planElevation.value, 10) : null,
-    notes: planNotes.value.trim()
+    notes: planNotes.value.trim(),
+    recurring: planRecurring.checked
   };
   plannedSessions.push(session);
   planStatus.textContent = "Saving...";
