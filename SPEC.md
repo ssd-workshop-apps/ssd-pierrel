@@ -13,13 +13,13 @@ flowchart TD
 ```
 
 ## What it does
-This app is for one cyclist preparing for a road race in the Pyrénées. It helps you plan your weekly training sessions and log each ride you complete by typing in the key numbers. It tracks your overall progress over time and lets you compare your times on named climbs like the Col du Tourmalet across different rides. Elevation profiles are drawn from the numbers you type in, with colour-coded slopes: green for easy gradients, orange for moderate ones, and red for slopes above 10%.
+This app is for one cyclist preparing for a road race in the Pyrénées. It helps you plan your weekly training sessions and log each ride you complete by typing in the key numbers. It tracks your overall progress over time and lets you compare your times on named climbs like the Col du Tourmalet across different rides. Elevation profiles are drawn from the numbers you type in, with colour-coded slopes: green for easy gradients, orange for moderate ones, and red for slopes above 10%. The app has a cycling-themed dark background with bike icons throughout.
 
 ## Screens
-- Home screen: shows the current week's planned sessions and a summary of recent activity. From here you go to plan a session or log a ride.
+- Home screen: shows the current week's planned sessions and a summary of recent activity, with bike icons next to each session type. From here you go to plan a session or log a ride.
 - Plan a session: you pick a date, choose a session type (endurance, intervals, climbing, rest), set a target distance and elevation, and add notes. You can also mark the session as recurring, which repeats it every week on the same day until you delete it. The session is saved to the week view.
 - Log a ride: you type in the ride date, distance in kilometres, total duration, total elevation gain in metres, and one or more segments with a name, the distance of that segment, its elevation gain, and your elapsed time. The app draws a simple elevation profile from those numbers with slopes colour-coded green, orange or red.
-- Progress and segments: shows charts of your distance, elevation and duration over time. You can pick a named segment to see all your recorded times on it side by side, so you can follow your improvement.
+- Progress and segments: shows charts of your distance, elevation and duration over time, with bike icons as markers. You can pick a named segment to see all your recorded times on it side by side, so you can follow your improvement.
 
 ## Data it keeps
 - Planned sessions: date, session type, target distance, target elevation, notes, and whether the session repeats every week.

@@ -56,6 +56,63 @@ function formatDuration(minutes) {
   return h + ":" + (m < 10 ? "0" : "") + m;
 }
 
+// --- Bike icon SVG (inline, cycling theme) ---
+function makeBikeIcon(cls) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.8");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("class", cls || "bike-icon");
+  // Rear wheel
+  const rw = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  rw.setAttribute("cx", "5.5");
+  rw.setAttribute("cy", "17");
+  rw.setAttribute("r", "3");
+  svg.appendChild(rw);
+  // Front wheel
+  const fw = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  fw.setAttribute("cx", "18.5");
+  fw.setAttribute("cy", "17");
+  fw.setAttribute("r", "3");
+  svg.appendChild(fw);
+  // Frame: rear axle up to seat and down to pedal
+  const frame = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+  frame.setAttribute("points", "5.5,17 9,9 14,9 18.5,17");
+  svg.appendChild(frame);
+  // Seat tube
+  const seat = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  seat.setAttribute("x1", "9");
+  seat.setAttribute("y1", "9");
+  seat.setAttribute("x2", "11");
+  seat.setAttribute("y2", "17");
+  svg.appendChild(seat);
+  // Seat
+  const seatBar = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  seatBar.setAttribute("x1", "8");
+  seatBar.setAttribute("y1", "9");
+  seatBar.setAttribute("x2", "12");
+  seatBar.setAttribute("y2", "9");
+  svg.appendChild(seatBar);
+  // Handlebar
+  const hb = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  hb.setAttribute("x1", "14");
+  hb.setAttribute("y1", "7");
+  hb.setAttribute("x2", "16");
+  hb.setAttribute("y2", "9");
+  svg.appendChild(hb);
+  // Pedal crank circle
+  const pedal = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  pedal.setAttribute("cx", "11");
+  pedal.setAttribute("cy", "17");
+  pedal.setAttribute("r", "1.2");
+  svg.appendChild(pedal);
+  return svg;
+}
+
 // --- Generate unique id ---
 function makeId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -144,9 +201,13 @@ function buildSessionItem(session, withDelete) {
   dateEl.className = "session-date";
   dateEl.textContent = session.date;
 
+  const typeWrap = document.createElement("span");
+  typeWrap.className = "session-type-with-icon";
+  typeWrap.appendChild(makeBikeIcon("bike-icon"));
   const badge = document.createElement("span");
   badge.className = "session-type-badge";
   badge.textContent = session.type;
+  typeWrap.appendChild(badge);
 
   const meta = document.createElement("div");
   meta.className = "session-meta";
@@ -156,7 +217,7 @@ function buildSessionItem(session, withDelete) {
   meta.textContent = parts.join(" · ");
 
   info.appendChild(dateEl);
-  info.appendChild(badge);
+  info.appendChild(typeWrap);
   if (session.recurring) {
     const recBadge = document.createElement("span");
     recBadge.className = "session-recurring-badge";
@@ -660,8 +721,39 @@ function drawBarChart(canvas, labels, values, unit, colour) {
     ctx.fillStyle = colour;
     ctx.fillRect(x, y, barW, barH);
 
+    // Bike icon marker at the top of each bar
+    const mx = x + barW / 2;
+    const my = y - 10;
+    const r = 4;
+    ctx.save();
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = 1.2;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    // Rear wheel
+    ctx.beginPath();
+    ctx.arc(mx - r, my + r * 0.5, r * 0.6, 0, Math.PI * 2);
+    ctx.stroke();
+    // Front wheel
+    ctx.beginPath();
+    ctx.arc(mx + r, my + r * 0.5, r * 0.6, 0, Math.PI * 2);
+    ctx.stroke();
+    // Frame
+    ctx.beginPath();
+    ctx.moveTo(mx - r, my + r * 0.5);
+    ctx.lineTo(mx - r * 0.3, my - r * 0.5);
+    ctx.lineTo(mx + r * 0.3, my - r * 0.5);
+    ctx.lineTo(mx + r, my + r * 0.5);
+    ctx.stroke();
+    // Seat tube
+    ctx.beginPath();
+    ctx.moveTo(mx - r * 0.3, my - r * 0.5);
+    ctx.lineTo(mx, my + r * 0.5);
+    ctx.stroke();
+    ctx.restore();
+
     // X label (date short)
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim() || "#5c5c66";
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim() || "#a5a5b0";
     ctx.font = "9px system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
