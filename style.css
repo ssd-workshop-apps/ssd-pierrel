@@ -505,11 +505,27 @@ button:focus-visible {
   flex-wrap: wrap;
 }
 
-/* Bike icon next to session type */
+/* Bike icon next to session type or ride date */
 .session-type-with-icon {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+}
+
+/* Bike icon inside tab navigation buttons */
+.tab-bike-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.3rem;
+  vertical-align: middle;
+}
+
+.tab-bike-svg {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  flex-shrink: 0;
 }
 
 .bike-icon {

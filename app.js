@@ -113,6 +113,11 @@ function makeBikeIcon(cls) {
   return svg;
 }
 
+// Inject bike icons into navigation tab buttons
+document.querySelectorAll(".tab-bike-icon").forEach(function (span) {
+  span.appendChild(makeBikeIcon("tab-bike-svg"));
+});
+
 // --- Generate unique id ---
 function makeId() {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -513,10 +518,14 @@ function buildRideItem(ride, withDelete) {
   const info = document.createElement("div");
   info.className = "ride-item-info";
 
-  const dateEl = document.createElement("div");
+  const rideIconWrap = document.createElement("div");
+  rideIconWrap.className = "session-type-with-icon";
+  rideIconWrap.appendChild(makeBikeIcon("bike-icon"));
+  const dateEl = document.createElement("span");
   dateEl.className = "ride-date";
   dateEl.textContent = ride.date;
-  info.appendChild(dateEl);
+  rideIconWrap.appendChild(dateEl);
+  info.appendChild(rideIconWrap);
 
   const meta = document.createElement("div");
   meta.className = "ride-meta";
